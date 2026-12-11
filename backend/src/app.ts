@@ -33,7 +33,10 @@ export const createApp = (overrides: Partial<ApiServices> = {}) => {
   const app = express();
 
   app.use(helmet());
-  app.use(cors({ origin: env.CORS_ORIGINS, credentials: true }));
+  app.use(cors({
+    origin: env.CORS_ORIGINS, methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"], credentials: true
+  }));
   app.use(express.json({ limit: "1mb" }));
   app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
   app.get("/health", (_req, res) => res.status(200).json({ success: true, data: { status: "ok" } }));
