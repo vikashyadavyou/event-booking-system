@@ -26,9 +26,12 @@
     "vite": "^6.0.5"
   }
   {
+ {
   "rewrites": [
     {
       "source": "/(.*)",
       "destination": "/index.html"
     }
+    ]
+  }
 }
