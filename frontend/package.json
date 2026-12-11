@@ -25,4 +25,10 @@
     "typescript": "~5.9.2",
     "vite": "^6.0.5"
   }
+  {
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
 }
